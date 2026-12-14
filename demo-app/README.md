@@ -64,4 +64,4 @@ Reuse the Azure Web App from Module 1 and keep the Docker Hub settings above.
 
 Never commit the publish-profile file. Keep registry-triggered automatic deployment disabled; the workflow selects the image to deploy.
 
-Push the workflow change to `main`, then follow **Deploy Store API** in **Actions**. It repeats testing and publication, deploys to Azure, and checks `/health`. A failed health check does not automatically roll back the deployment.
+Push the workflow change to `main`, then follow **Deploy Store API** in **Actions**. It repeats testing and publication, deploys to Azure, and checks `/health`. The **Verify the running API** step waits 60 seconds before the first check to allow Azure time to pull the image and start the container. If the check fails, it retries up to 12 times with a 20-second delay between attempts, allowing more time for startup; each request has a 15-second timeout. A failed health check does not automatically roll back the deployment.

@@ -55,4 +55,7 @@ jobs:
           images: ${{ env.IMAGE }}
 
       - name: Verify the running API
-        run: curl --fail --retry 12 --retry-all-errors --retry-delay 10 --max-time 15 "https://${{ vars.AZURE_WEBAPP_HOSTNAME }}/health"
+        run: |
+          # Allow Azure time to pull the image and start the container.
+          sleep 60
+          curl --fail --retry 12 --retry-all-errors --retry-delay 20 --max-time 15 "https://${{ vars.AZURE_WEBAPP_HOSTNAME }}/health"

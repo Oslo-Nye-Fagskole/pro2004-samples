@@ -78,6 +78,8 @@ The second response includes `display_price`. Repeat with `false` to verify reco
 
 The included [manual workflow](.github/workflows/build-store-api.yml) builds and publishes the image when started manually. To deploy automatically, copy the [deployment example](workflow-examples/deploy-store-api.yml) to `.github/workflows/deploy-store-api.yml`. Both workflows can remain: the deployment workflow runs on every push to `main`, including documentation or configuration changes, and deploys if the preceding steps succeed. Configure your variables and secrets using [the Store API setup instructions](https://github.com/Oslo-Nye-Fagskole/pro2004-samples/tree/main/demo-app#configure-the-deployment-workflow), or reuse your existing personal repository setup. Both workflows expect `app.py`, `requirements.txt`, and `Dockerfile` directly in your sample repository's folder; the container listens on port `8000`.
 
+The deployment workflow's **Verify the running API** step waits 60 seconds before checking `/health` to allow Azure time to pull the image and start the container. If the check fails, it retries up to 12 times with a 20-second delay between attempts, allowing more time for startup; each request has a 15-second timeout. A failed health check does not automatically roll back the deployment.
+
 Deploy this version, then set `DISPLAY_PRICE_ENABLED=false` in your Web App's application settings. Check the product response, change the setting to `true`, apply it, wait for the application restart, and check again. Change it back to `false` to confirm the original response returns. Use the same deployed image throughout; record its digest and the flag setting separately.
 
 ## Flag lifecycle
