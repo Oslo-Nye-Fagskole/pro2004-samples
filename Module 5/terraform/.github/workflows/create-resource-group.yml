@@ -67,7 +67,7 @@ jobs:
           fi
 
       - name: Plan the resource group
-        run: terraform plan -lock-timeout=60s -out=resource-group.tfplan
+        run: terraform plan -lock-timeout=60s -out="resource-group.tfplan"
 
       - name: Apply the saved plan
         run: terraform apply -lock-timeout=60s resource-group.tfplan
