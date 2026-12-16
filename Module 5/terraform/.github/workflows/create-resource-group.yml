@@ -1,0 +1,76 @@
+name: Create Azure Resource Group
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: terraform-resource-group
+  cancel-in-progress: false
+
+env:
+  TF_IN_AUTOMATION: "true"
+  TF_INPUT: "false"
+  ARM_USE_OIDC: "true"
+  ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+  ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+  ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+  TF_VAR_subscription_id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: basics
+    steps:
+      - name: Get the repository code
+        uses: actions/checkout@v6
+
+      - name: Validate Azure configuration
+        run: |
+          for setting in ARM_CLIENT_ID ARM_TENANT_ID ARM_SUBSCRIPTION_ID; do
+            if [ -z "${!setting}" ]; then
+              echo "::error::Missing $setting. Set the corresponding Actions variable."
+              exit 1
+            fi
+          done
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.3"
+          terraform_wrapper: false
+
+      - name: Log in to Azure
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Initialize and validate Terraform
+        run: |
+          terraform init -lockfile=readonly
+          terraform fmt -check
+          terraform validate
+
+      - name: Import the group if it already exists
+        run: |
+          exists=$(az group exists --name rg-pro2004-iac --subscription "$ARM_SUBSCRIPTION_ID")
+          if [ "$exists" = "true" ]; then
+            terraform import azurerm_resource_group.shop "/subscriptions/$ARM_SUBSCRIPTION_ID/resourceGroups/rg-pro2004-iac"
+          fi
+
+      - name: Plan the resource group
+        run: terraform plan -lock-timeout=60s -out=resource-group.tfplan
+
+      - name: Apply the saved plan
+        run: terraform apply -lock-timeout=60s resource-group.tfplan
+
+      - name: Verify the resource group
+        run: az group show --ids "$(terraform output -raw resource_group_id)" --query '{name:name,location:location,tags:tags}'
