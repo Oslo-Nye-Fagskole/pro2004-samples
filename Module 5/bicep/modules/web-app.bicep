@@ -10,7 +10,7 @@ param containerImage string
 param tags object = {}
 
 resource plan 'Microsoft.Web/serverfarms@2024-11-01' = {
-  name: 'asp-${name}'
+  name: '${name}-plan'
   location: location
   kind: 'linux'
   tags: tags

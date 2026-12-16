@@ -1,4 +1,4 @@
 subscription_id     = "YOUR-SUBSCRIPTION-ID"
-resource_group_name = "rg-shop-existing"
+resource_group_name = "rg-pro2004-existing"
 location            = "westeurope"
 tags                = {}

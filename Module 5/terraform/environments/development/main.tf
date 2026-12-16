@@ -44,3 +44,14 @@ output "app_name" {
 output "app_url" {
   value = module.store_api.url
 }
+
+
+moved {
+  from = azurerm_service_plan.shop
+  to   = module.store_api.azurerm_service_plan.shop
+}
+
+moved {
+  from = azurerm_linux_web_app.shop
+  to   = module.store_api.azurerm_linux_web_app.shop
+}

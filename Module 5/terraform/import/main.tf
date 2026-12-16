@@ -19,7 +19,7 @@ variable "subscription_id" {
 
 variable "resource_group_name" {
   type    = string
-  default = "rg-shop-existing"
+  default = "rg-pro2004-existing"
 }
 
 variable "location" {

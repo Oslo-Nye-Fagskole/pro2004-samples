@@ -5,7 +5,7 @@ variable "subscription_id" {
 
 variable "resource_group_name" {
   type    = string
-  default = "rg-shop-production"
+  default = "rg-pro2004-production"
 }
 
 variable "app_name" {

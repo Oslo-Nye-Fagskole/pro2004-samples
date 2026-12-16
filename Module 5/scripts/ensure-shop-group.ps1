@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$SubscriptionId,
-    [string]$ResourceGroupName = 'rg-shop-imperative',
+    [string]$ResourceGroupName = 'rg-pro2004-imperative',
     [string]$Location = 'westeurope',
     [string]$Environment = 'development'
 )

@@ -8,8 +8,8 @@ terraform {
   }
 }
 
-resource "azurerm_service_plan" "this" {
-  name                = "asp-${var.name}"
+resource "azurerm_service_plan" "shop" {
+  name                = "${var.name}-plan"
   location            = var.location
   resource_group_name = var.resource_group_name
   os_type             = "Linux"
@@ -17,11 +17,11 @@ resource "azurerm_service_plan" "this" {
   tags                = var.tags
 }
 
-resource "azurerm_linux_web_app" "this" {
+resource "azurerm_linux_web_app" "shop" {
   name                                           = var.name
   location                                       = var.location
   resource_group_name                            = var.resource_group_name
-  service_plan_id                                = azurerm_service_plan.this.id
+  service_plan_id                                = azurerm_service_plan.shop.id
   https_only                                     = true
   ftp_publish_basic_authentication_enabled       = false
   webdeploy_publish_basic_authentication_enabled = true

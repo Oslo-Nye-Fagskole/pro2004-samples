@@ -3,7 +3,7 @@ targetScope = 'subscription'
 module shop '../modules/resource-group.bicep' = {
   name: 'shop-group'
   params: {
-    name: 'rg-shop'
+    name: 'rg-pro2004-iac'
     location: 'westeurope'
   }
 }

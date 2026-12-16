@@ -1,16 +1,13 @@
 targetScope = 'subscription'
 
-param resourceGroupName string = 'rg-shop'
 param location string = 'westeurope'
-param tags object = {
-  environment: 'development'
-  course: 'PRO2004'
-}
 
 resource shop 'Microsoft.Resources/resourceGroups@2022-09-01' = {
-  name: resourceGroupName
+  name: 'rg-pro2004-iac'
   location: location
-  tags: tags
+  tags: {
+    environment: 'development'
+  }
 }
 
 output resourceGroupId string = shop.id
