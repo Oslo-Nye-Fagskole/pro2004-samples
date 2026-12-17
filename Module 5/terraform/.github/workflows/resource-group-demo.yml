@@ -73,4 +73,9 @@ jobs:
         run: terraform apply -lock-timeout=60s resource-group.tfplan
 
       - name: Verify the resource group
-        run: az group show --ids "$(terraform output -raw resource_group_id)" --query '{name:name,location:location,tags:tags}'
+        run: |
+          resource_group_id=$(terraform output -raw resource_group_id)
+          az group show \
+            --name "${resource_group_id##*/}" \
+            --subscription "$ARM_SUBSCRIPTION_ID" \
+            --query '{name:name,location:location,tags:tags}'
